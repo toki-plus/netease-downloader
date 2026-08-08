@@ -124,7 +124,12 @@ class NeteaseAPI:
     def get_song_detail(self, song_id: int) -> Dict[str, Any]:
         try:
             data = {'c': json.dumps([{"id": song_id, "v": 0}])}
-            response = requests.post(APIConstants.SONG_DETAIL_V3, data=data, timeout=APIConstants.REQUEST_TIMEOUT)
+            headers = {
+                'User-Agent': APIConstants.USER_AGENT,
+                'Referer': APIConstants.REFERER
+            }
+            response = requests.post(APIConstants.SONG_DETAIL_V3, data=data, headers=headers,
+                                   cookies=APIConstants.DEFAULT_COOKIES.copy(), timeout=APIConstants.REQUEST_TIMEOUT)
             response.raise_for_status()
             result = response.json()
             if result.get('code') != 200:
@@ -151,8 +156,10 @@ class NeteaseAPI:
                 'User-Agent': APIConstants.USER_AGENT,
                 'Referer': APIConstants.REFERER
             }
+            request_cookies = APIConstants.DEFAULT_COOKIES.copy()
+            request_cookies.update(cookies)
             response = requests.post(APIConstants.LYRIC_API, data=data,
-                                   headers=headers, cookies=cookies, timeout=APIConstants.REQUEST_TIMEOUT)
+                                   headers=headers, cookies=request_cookies, timeout=APIConstants.REQUEST_TIMEOUT)
             response.raise_for_status()
             result = response.json()
             if result.get('code') != 200:
@@ -197,8 +204,10 @@ class NeteaseAPI:
                 'User-Agent': APIConstants.USER_AGENT,
                 'Referer': APIConstants.REFERER
             }
+            request_cookies = APIConstants.DEFAULT_COOKIES.copy()
+            request_cookies.update(cookies)
             response = requests.post(APIConstants.PLAYLIST_DETAIL_API, data=data,
-                                   headers=headers, cookies=cookies, timeout=APIConstants.REQUEST_TIMEOUT)
+                                   headers=headers, cookies=request_cookies, timeout=APIConstants.REQUEST_TIMEOUT)
             response.raise_for_status()
             result = response.json()
             if result.get('code') != 200:
@@ -214,12 +223,22 @@ class NeteaseAPI:
                 'tracks': []
             }
             track_ids = [str(t['id']) for t in playlist.get('trackIds', [])]
-            for i in range(0, len(track_ids), 100):
-                batch_ids = track_ids[i:i+100]
+            for i in range(0, len(track_ids), 10):
+                if i:
+                    time.sleep(1)
+                batch_ids = track_ids[i:i+10]
                 song_data = {'c': json.dumps([{'id': int(sid), 'v': 0} for sid in batch_ids])}
-                song_resp = requests.post(APIConstants.SONG_DETAIL_V3, data=song_data,
-                                        headers=headers, cookies=cookies, timeout=APIConstants.REQUEST_TIMEOUT)
-                song_resp.raise_for_status()
+                song_resp = None
+                for attempt in range(3):
+                    try:
+                        song_resp = requests.post(APIConstants.SONG_DETAIL_V3, data=song_data,
+                                                headers=headers, cookies=request_cookies, timeout=15)
+                        song_resp.raise_for_status()
+                        break
+                    except requests.RequestException:
+                        if attempt == 2:
+                            raise
+                        time.sleep(2 + attempt * 2)
                 song_result = song_resp.json()
                 for song in song_result.get('songs', []):
                     info['tracks'].append({
