@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-A desktop application for studying music-service API integration, download-task management, and audio metadata handling.
+Netease Downloader is a Python and PyQt5 desktop app demonstrating NetEase Cloud Music search, playlist handling, download queues, and ID3 metadata tagging.
 
 The project combines search, QR-code login, track and playlist parsing, download queues, and ID3 metadata in one interface. Its focus is the complete desktop-product workflow and responsive background processing.
 
