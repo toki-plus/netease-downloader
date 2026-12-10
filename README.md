@@ -26,6 +26,28 @@
   <em>功能演示</em>
 </p>
 
+## 快速开始
+
+### 环境要求
+
+- Windows、macOS 或 Linux（主要在 Windows 环境验证）
+- Python 3.8+
+
+```bash
+git clone https://github.com/toki-plus/netease-downloader.git
+cd netease-downloader
+python -m venv venv
+```
+
+激活虚拟环境后：
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+首次使用建议从菜单 `登录 -> 二维码登录` 完成扫码登录，状态栏显示已登录后即可按账号权限选择更高音质。双击搜索结果中的歌曲会自动切换到单曲解析并展示封面与歌词预览。
+
 ## 项目背景
 
 一个完整的媒体下载工具不仅需要获取文件，还需要处理身份状态、搜索结果、任务队列、错误反馈、文件命名、封面和元数据。本项目围绕这些环节构建了端到端桌面应用，目标是让"搜索—解析—下载—入库"成为一次连贯的交互，而不是一堆脚本的拼接。
@@ -50,28 +72,6 @@
 
 主要技术：Python、PyQt5、Requests、Cryptography、Mutagen、QR Code。
 
-## 快速开始
-
-### 环境要求
-
-- Windows、macOS 或 Linux（主要在 Windows 环境验证）
-- Python 3.8+
-
-```bash
-git clone https://github.com/toki-plus/netease-downloader.git
-cd netease-downloader
-python -m venv venv
-```
-
-激活虚拟环境后：
-
-```bash
-pip install -r requirements.txt
-python main.py
-```
-
-首次使用建议从菜单 `登录 -> 二维码登录` 完成扫码登录，状态栏显示已登录后即可按账号权限选择更高音质。双击搜索结果中的歌曲会自动切换到单曲解析并展示封面与歌词预览。
-
 ## 使用边界
 
 - 本项目仅供个人学习与技术研究使用，请在下载前自行确认拥有相应内容的合法使用权。
@@ -79,10 +79,6 @@ python main.py
 - 用户应自行确认账号权限、内容授权和地区法规。
 - Cookie 属于敏感信息，不应提交到仓库或分享给他人。
 - 当前版本尚未建立完整的自动化测试与 CI。
-
-## 项目价值
-
-本项目展示了桌面应用中的 API 适配（含加密参数构造）、身份状态管理、异步任务、错误处理和媒体元数据管理，而不仅是单一下载脚本。从扫码登录的状态维护到 ID3 元数据的规范化写入，每个环节都按"完整产品"的标准处理边界情况。
 
 ## 📂 更多项目
 
@@ -96,14 +92,12 @@ python main.py
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — 跨境电商批量物流追踪与 Excel 报告自动化
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 
-## License
+## 联系我
 
-See [LICENSE](./LICENSE).
+如果这个项目对你有帮助，欢迎点个 Star。你如果也是因为写桌面工具找到这里的，欢迎来聊聊你在做的项目。
 
-## 收藏项目
+[我的 GitHub 主页](https://github.com/toki-plus)上有联系方式和其他项目。有合作想法也可以发邮件给我。
 
-想参考桌面应用如何组织搜索、进度和媒体标签，可以给本项目点个 Star。
+## 许可证
 
-## 作者主页
-
-想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。
+详见仓库中的 [LICENSE](./LICENSE)。

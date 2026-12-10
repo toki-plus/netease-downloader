@@ -26,6 +26,28 @@ Find a track by title or artist, or provide a track, playlist, or album link. Re
   <em>Feature demo</em>
 </p>
 
+## Quick Start
+
+### Requirements
+
+- Windows, macOS, or Linux (primarily validated on Windows)
+- Python 3.8+
+
+```bash
+git clone https://github.com/toki-plus/netease-downloader.git
+cd netease-downloader
+python -m venv venv
+```
+
+After activating the virtual environment:
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+On first use, log in via `Login -> QR Code Login`; once the status bar shows you are logged in, higher qualities become available according to your account permissions. Double-clicking a search result switches to track parsing and previews cover art and lyrics.
+
 ## Context
 
 A complete media-download application involves more than retrieving a file. It must manage identity state, search results, task queues, errors, file naming, cover art, and metadata. This project implements these concerns as an end-to-end desktop workflow, aiming to make "search — parse — download — file away" one coherent interaction rather than a patchwork of scripts.
@@ -50,28 +72,6 @@ A complete media-download application involves more than retrieving a file. It m
 
 Core technologies: Python, PyQt5, Requests, Cryptography, Mutagen, and QR Code.
 
-## Quick Start
-
-### Requirements
-
-- Windows, macOS, or Linux (primarily validated on Windows)
-- Python 3.8+
-
-```bash
-git clone https://github.com/toki-plus/netease-downloader.git
-cd netease-downloader
-python -m venv venv
-```
-
-After activating the virtual environment:
-
-```bash
-pip install -r requirements.txt
-python main.py
-```
-
-On first use, log in via `Login -> QR Code Login`; once the status bar shows you are logged in, higher qualities become available according to your account permissions. Double-clicking a search result switches to track parsing and previews cover art and lyrics.
-
 ## Limitations and Responsible Use
 
 - This project is for personal study and technical research only; confirm you hold lawful rights to any content before downloading it.
@@ -79,10 +79,6 @@ On first use, log in via `Login -> QR Code Login`; once the status bar shows you
 - Users are responsible for account permissions, content rights, and local regulations.
 - Cookies are sensitive and must not be committed or shared.
 - The current version does not include comprehensive automated tests or CI.
-
-## What This Project Demonstrates
-
-The project demonstrates API adaptation (including encrypted parameter construction), identity-state management, asynchronous jobs, error handling, and media metadata management in a desktop application rather than a single download script. From QR-login state maintenance to normalized ID3 tagging, every stage handles edge cases to the standard of a complete product.
 
 ## 📂 More Projects
 
@@ -96,14 +92,12 @@ The project demonstrates API adaptation (including encrypted parameter construct
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — Batch shipment tracking and Excel reporting for cross-border e-commerce
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 
+## Get in touch
+
+If this project helped you, I’d appreciate a star. If you found it while building a desktop app, I’d be happy to hear what you’re working on.
+
+My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+
 ## License
 
 See [LICENSE](./LICENSE).
-
-## Save this project
-
-Star the project to save an example of desktop search, progress reporting, and media tagging.
-
-## About the author
-
-Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
