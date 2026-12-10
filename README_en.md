@@ -8,7 +8,15 @@ Public Python source. Available quality and tracks depend on account permissions
 
 Save only content you are authorized to obtain and follow the service terms.
 
-[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+[Background](#context) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Quick start](#quick-start) · [Contact](#contact)
+
+## Context
+
+A complete media-download application involves more than retrieving a file. It must manage identity state, search results, task queues, errors, file naming, cover art, and metadata. This project implements these concerns as an end-to-end desktop workflow, aiming to make "search — parse — download — file away" one coherent interaction rather than a patchwork of scripts.
+
+## Who it is for
+
+Users and developers interested in how a desktop music app organizes search, playlists, download progress, and tags.
 
 ## Example workflow
 
@@ -27,6 +35,30 @@ Find a track by title or artist, or provide a track, playlist, or album link. Re
   <br>
   <em>Feature demo</em>
 </p>
+
+## Capabilities
+
+- **Multi-dimensional parsing engine**: keyword search (title/artist) with tabulated results; precise single-track parsing by ID or URL; one-click batch parsing of every track in a playlist or album by ID/URL.
+- **Multi-quality downloads**: quality options from Standard and Extra High up to Lossless and Hi-Res (available qualities depend on account permissions); downloads run in background worker threads with real-time progress while the UI stays responsive.
+- **Smart file naming**: filenames are generated in the "Artist - Title" format with special characters sanitized for cross-platform compatibility.
+- **Automated metadata tagging**: after download, ID3 tags (title, artist, album, track number) are written automatically, high-resolution cover art is fetched and embedded, and lyrics are saved; supports MP3, FLAC, and M4A.
+- **QR-code login**: log in by scanning a QR code with the Netease Cloud Music app; cookie lifecycle is managed locally, with no manual credential extraction.
+- **Integrated UI**: four functional areas — search, track parsing, playlist/album parsing, and downloads — with instant preview of cover art, track details, and lyrics after parsing.
+- **Centralized error handling**: network errors, parse failures, and interrupted downloads are captured and reported through one channel without freezing the UI thread.
+
+## Using the interface and workflow
+
+### Search and resolve links
+
+Use search if you only know a title or artist. A track link can be resolved directly. Playlist and album links have a separate page for viewing multiple tracks together.
+
+### Account state and audio quality
+
+Tracks and quality options depend on what your account can access. If a session expires or an option disappears, check whether it is available in the official client and inspect the app’s error message.
+
+### Save and organize
+
+Choose an item you are authorized to save, then check the quality and download folder. Work runs in the background while the interface shows progress. Open the folder to verify names, cover art, and tags.
 
 ## Quick Start
 
@@ -49,34 +81,6 @@ python main.py
 ```
 
 On first use, log in via `Login -> QR Code Login`; once the status bar shows you are logged in, higher qualities become available according to your account permissions. Double-clicking a search result switches to track parsing and previews cover art and lyrics.
-
-## Using the interface and workflow
-
-### Search and resolve links
-
-Use search if you only know a title or artist. A track link can be resolved directly. Playlist and album links have a separate page for viewing multiple tracks together.
-
-### Account state and audio quality
-
-Tracks and quality options depend on what your account can access. If a session expires or an option disappears, check whether it is available in the official client and inspect the app’s error message.
-
-### Save and organize
-
-Choose an item you are authorized to save, then check the quality and download folder. Work runs in the background while the interface shows progress. Open the folder to verify names, cover art, and tags.
-
-## Context
-
-A complete media-download application involves more than retrieving a file. It must manage identity state, search results, task queues, errors, file naming, cover art, and metadata. This project implements these concerns as an end-to-end desktop workflow, aiming to make "search — parse — download — file away" one coherent interaction rather than a patchwork of scripts.
-
-## Capabilities
-
-- **Multi-dimensional parsing engine**: keyword search (title/artist) with tabulated results; precise single-track parsing by ID or URL; one-click batch parsing of every track in a playlist or album by ID/URL.
-- **Multi-quality downloads**: quality options from Standard and Extra High up to Lossless and Hi-Res (available qualities depend on account permissions); downloads run in background worker threads with real-time progress while the UI stays responsive.
-- **Smart file naming**: filenames are generated in the "Artist - Title" format with special characters sanitized for cross-platform compatibility.
-- **Automated metadata tagging**: after download, ID3 tags (title, artist, album, track number) are written automatically, high-resolution cover art is fetched and embedded, and lyrics are saved; supports MP3, FLAC, and M4A.
-- **QR-code login**: log in by scanning a QR code with the Netease Cloud Music app; cookie lifecycle is managed locally, with no manual credential extraction.
-- **Integrated UI**: four functional areas — search, track parsing, playlist/album parsing, and downloads — with instant preview of cover art, track details, and lyrics after parsing.
-- **Centralized error handling**: network errors, parse failures, and interrupted downloads are captured and reported through one channel without freezing the UI thread.
 
 ## Technical Design
 
