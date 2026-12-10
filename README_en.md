@@ -8,6 +8,8 @@ Public Python source. Available quality and tracks depend on account permissions
 
 Save only content you are authorized to obtain and follow the service terms.
 
+[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
 Find a track by title or artist, or provide a track, playlist, or album link. Review the result and available quality before saving, so the files are easier to organize by title, artist, and album.
@@ -47,6 +49,20 @@ python main.py
 ```
 
 On first use, log in via `Login -> QR Code Login`; once the status bar shows you are logged in, higher qualities become available according to your account permissions. Double-clicking a search result switches to track parsing and previews cover art and lyrics.
+
+## Using the interface and workflow
+
+### Search and resolve links
+
+Use search if you only know a title or artist. A track link can be resolved directly. Playlist and album links have a separate page for viewing multiple tracks together.
+
+### Account state and audio quality
+
+Tracks and quality options depend on what your account can access. If a session expires or an option disappears, check whether it is available in the official client and inspect the app’s error message.
+
+### Save and organize
+
+Choose an item you are authorized to save, then check the quality and download folder. Work runs in the background while the interface shows progress. Open the folder to verify names, cover art, and tags.
 
 ## Context
 
@@ -92,11 +108,11 @@ Core technologies: Python, PyQt5, Requests, Cryptography, Mutagen, and QR Code.
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — Batch shipment tracking and Excel reporting for cross-border e-commerce
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 
-## Get in touch
+## Contact
 
-If this project helped you, I’d appreciate a star. If you found it while building a desktop app, I’d be happy to hear what you’re working on.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
