@@ -1,12 +1,30 @@
-# Netease Downloader
+# Netease Downloader · A NetEase Cloud Music desktop app
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-Netease Downloader is a Python and PyQt5 desktop app demonstrating NetEase Cloud Music search, playlist handling, download queues, and ID3 metadata tagging.
+A Python desktop app for searching NetEase Cloud Music, reading track and playlist details, and saving audio you are authorized to obtain. It also demonstrates login state, download progress, cover art, and metadata in a desktop app.
 
-The project combines search, QR-code login, track and playlist parsing, download queues, and ID3 metadata in one interface. Its focus is the complete desktop-product workflow and responsive background processing.
+Public Python source. Available quality and tracks depend on account permissions and the service’s current behavior.
 
-> This project is provided for personal study and technical research only. Follow service terms and copyright laws, and do not download or distribute content without appropriate rights.
+Save only content you are authorized to obtain and follow the service terms.
+
+## Example workflow
+
+Find a track by title or artist, or provide a track, playlist, or album link. Review the result and available quality before saving, so the files are easier to organize by title, artist, and album.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_software.png" alt="Main application UI" width="800"/>
+  <br>
+  <em>Main UI: search, parsing, and downloads in one interface</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_demo.png" alt="Feature demo" width="800"/>
+  <br>
+  <em>Feature demo</em>
+</p>
 
 ## Context
 
@@ -21,20 +39,6 @@ A complete media-download application involves more than retrieving a file. It m
 - **QR-code login**: log in by scanning a QR code with the Netease Cloud Music app; cookie lifecycle is managed locally, with no manual credential extraction.
 - **Integrated UI**: four functional areas — search, track parsing, playlist/album parsing, and downloads — with instant preview of cover art, track details, and lyrics after parsing.
 - **Centralized error handling**: network errors, parse failures, and interrupted downloads are captured and reported through one channel without freezing the UI thread.
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./images/cover_software.png" alt="Main application UI" width="800"/>
-  <br>
-  <em>Main UI: search, parsing, and downloads in one interface</em>
-</p>
-
-<p align="center">
-  <img src="./images/cover_demo.png" alt="Feature demo" width="800"/>
-  <br>
-  <em>Feature demo</em>
-</p>
 
 ## Technical Design
 
@@ -96,10 +100,10 @@ The project demonstrates API adaptation (including encrypted parameter construct
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star the project to save an example of desktop search, progress reporting, and media tagging.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
